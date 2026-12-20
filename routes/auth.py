@@ -114,9 +114,8 @@ def signup():
                 errors.append("Email address already registered")
 
         # Password validation (same rules as the Settings password change)
-                # Password validation
         if password:
-            errors.extend(validate_password(password))
+            errors.extend(validate_password_strength(password))
 
         # Password confirmation validation
         if password and confirm_password and password != confirm_password:
